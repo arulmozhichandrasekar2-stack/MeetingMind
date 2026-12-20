@@ -42,6 +42,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://meetingmind-frontend-w0yh.onrender.com",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -779,6 +780,8 @@ def delete_single_meeting(meeting_id: int):
 
     finally:
         session.close()
+
+
 
 
 

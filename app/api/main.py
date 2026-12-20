@@ -19,6 +19,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.analytics import router as analytics_router
 from app.api.auth_routes import router as auth_router
 from app.db.session import get_session, session_scope, get_engine
+from app.db.session import Base
+from app.db import models
 from app.pipeline.background_processing import process_meeting_background
 from app.db.models import ActionItem, AppSettings, Meeting
 from app.db.crud import (
@@ -31,6 +33,8 @@ from app.db.crud import (
     delete_meeting,
     update_action_item_status,
 )
+Base.metadata.create_all(bind=get_engine())
+print("Database tables created successfully.")
 app = FastAPI(
     title="MeetingMind API",
     description="AI-powered Meeting Management System",

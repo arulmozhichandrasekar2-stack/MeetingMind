@@ -111,3 +111,4 @@ psycopg2-binary==2.9.12
 pydantic==2.13.4
 pydantic_core==2.46.4
 fpdf2==2.8.7
+python-jose[cryptography]
